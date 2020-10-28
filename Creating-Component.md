@@ -8,7 +8,7 @@ All fomantic component should inherit from [`FomanticComponentBase`](https://git
 * `JsRuntime` : is a service which enable component to interop with JavaScript
 * `JQueryElementRef` : is a service which enable component to interop with root element jQuery object 
 * `IsHidden` Property  : as all component need to have a property that controls its visibility on screen  
-* `CssClass` : a string which carries all CSS classes that provided by the component itself and its [features](https://github.com/ahmed007boss/fomantic-blazor/wiki/Creating-Component-Feature) and its [extensions](https://github.com/ahmed007boss/fomantic-blazor/wiki/Creating-Extension-and-Extension-Component)
+* `CssClass` : a string which holds all CSS classes that provided by the component itself and its [features](https://github.com/ahmed007boss/fomantic-blazor/wiki/Creating-Component-Feature) and its [extensions](https://github.com/ahmed007boss/fomantic-blazor/wiki/Creating-Extension-and-Extension-Component)
 * `RenderBeforeRootElementFragments()` a method that renders all component ui fragments that should render **before component `RootElement`** which provided by the component itself and its [features](https://github.com/ahmed007boss/fomantic-blazor/wiki/Creating-Component-Feature) and its [extensions](https://github.com/ahmed007boss/fomantic-blazor/wiki/Creating-Extension-and-Extension-Component) 
 * `RenderAfterRootElementFragments()` a method that renders all component ui fragments that should render **after component `RootElement`** which provided by the component itself  and its [features](https://github.com/ahmed007boss/fomantic-blazor/wiki/Creating-Component-Feature) and its [extensions](https://github.com/ahmed007boss/fomantic-blazor/wiki/Creating-Extension-and-Extension-Component) 
 
@@ -20,9 +20,23 @@ All fomantic component should inherit from [`FomanticComponentBase`](https://git
 
 ### Example Component 
 #### One Element Component 
+A type of component which does not contains any content like [Icon ](https://github.com/ahmed007boss/fomantic-blazor/blob/main/src/Fomantic.Blazor.UI/Components/BasicComponents/IconComponent/Icon.razor) component ,Below example inherits [`IconBase`](https://github.com/ahmed007boss/fomantic-blazor/blob/main/src/Fomantic.Blazor.UI/Components/BasicComponents/IconComponent/IconBase.cs) which inherits [`FomanticComponentBase`](https://github.com/ahmed007boss/fomantic-blazor/blob/main/src/Fomantic.Blazor.UI/FomanticBase/FomanticComponentBase.razor.cs)  
+```csharp
 
-`
+@namespace Fomantic
+@using Fomantic.Blazor.UI
+@inherits IconBase
+
+@*before root element fragments that provided by component features and extensions*@
 @RenderBeforeRootElementFragments()
+
+  @*the root element of the component*@
+  @*CssClass represent all CSS classes that provided by the component itself and its feature and extensions*@
+  @*GetRootElementAttributes() returns all root element attributes classes that provided by the component itself and its feature and extensions*@
+  @*root element should be captured into RootElement by @ref *@
   <i @ref="RootElement" @attributes='GetRootElementAttributes()' class="@CssClass" />
+
+@*after root element fragments that provided by component features and extensions*@
 @RenderAfterRootElementFragments()
-`
+
+```
