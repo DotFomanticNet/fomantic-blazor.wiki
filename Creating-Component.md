@@ -17,3 +17,12 @@ All fomantic component should inherit from [`FomanticComponentBase`](https://git
 * `RenderContent()` a method that renders `ChildContent` and all fragments (before and after content) which provided by the component itself  and its [features](https://github.com/ahmed007boss/fomantic-blazor/wiki/Creating-Component-Feature) and its [extensions](https://github.com/ahmed007boss/fomantic-blazor/wiki/Creating-Extension-and-Extension-Component) 
 * `RenderBeforeContentFragments()` a method that renders all component ui fragments that should render **before component inner content** which provided by the component itself and its [features](https://github.com/ahmed007boss/fomantic-blazor/wiki/Creating-Component-Feature) and its [extensions](https://github.com/ahmed007boss/fomantic-blazor/wiki/Creating-Extension-and-Extension-Component) 
 * `RenderAfterContentFragments()` a method that renders all component ui fragments that should render **after component inner content** which provided by the component itself and its [features](https://github.com/ahmed007boss/fomantic-blazor/wiki/Creating-Component-Feature) and its [extensions](https://github.com/ahmed007boss/fomantic-blazor/wiki/Creating-Extension-and-Extension-Component) 
+
+### Example Component 
+#### One Element Component 
+
+`
+@RenderBeforeRootElementFragments()
+  <i @ref="RootElement" @attributes='GetRootElementAttributes()' class="@CssClass" />
+@RenderAfterRootElementFragments()
+`
